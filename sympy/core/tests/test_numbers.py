@@ -186,6 +186,10 @@ def test_igcd():
     assert igcd(7, -3) == 1
     assert igcd(-7, 3) == 1
     assert igcd(-7, -3) == 1
+    factor = 2**128 + 1
+    assert igcd(-3*factor, 5*factor) == factor
+    assert igcd(45.0, 30) == 15
+    assert igcd(45, Integer(30)) == 15
     assert igcd(*[10, 20, 30]) == 10
     raises(ValueError, lambda: igcd(45.1, 30))
     raises(ValueError, lambda: igcd(45, 30.1))

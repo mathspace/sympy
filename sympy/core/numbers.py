@@ -101,8 +101,8 @@ _gcdcache = {}
 def igcd(*args):
     """Computes positive integer greatest common divisor.
 
-    The algorithm is based on the well known Euclid's algorithm. To
-    improve speed, igcd() has its own caching mechanism implemented.
+    Two built-in integers use ``math.gcd`` for fast reduction of large
+    fractions. Other inputs use the cached Euclidean algorithm.
 
     Examples
     ========
@@ -114,6 +114,9 @@ def igcd(*args):
     5
 
     """
+    if len(args) == 2 and type(args[0]) is int and type(args[1]) is int:
+        return math.gcd(*args)
+
     a = args[0]
     for b in args[1:]:
         try:

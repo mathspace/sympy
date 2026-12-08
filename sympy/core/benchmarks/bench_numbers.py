@@ -8,6 +8,10 @@ i4 = Integer(4)
 r34 = Rational(3, 4)
 q45 = Rational(4, 5)
 
+# (1 + 0.044/365)**(365*12), with the powers computed outside the timed call.
+growth_numerator = 91261**4380
+growth_denominator = 91250**4380
+
 
 def timeit_Integer_create():
     Integer(2)
@@ -83,6 +87,11 @@ def timeit_number_igcd_23_17():
 
 def timeit_number_igcd_60_3600():
     igcd(60, 3600)
+
+
+def timeit_number_igcd_large_powers():
+    """Measure the GCD of two large coprime powers from daily compounding."""
+    igcd(growth_numerator, growth_denominator)
 
 
 def timeit_Rational_add_r1():
